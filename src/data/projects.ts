@@ -226,6 +226,60 @@ int NumberManager::AskNumber() {
     },
   },
   {
+    slug: "pfc",
+    title: "PFC — Pierre-Feuille-Ciseaux avec IA adaptative en C++",
+    shortTitle: "PFC — IA adaptative",
+    category: "C++ & Systèmes",
+    year: "2026",
+    status: "Terminé",
+    primaryTech: "C++20",
+    stack: ["C++20", "POO (Managers)", "IA par fréquences", "Validation cin", "conio.h"],
+    summary:
+      "Pierre-Feuille-Ciseaux en console C++ doté d'une IA qui analyse les habitudes du joueur pour contrer son coup le plus fréquent, avec condition de victoire à 3 points minimum et 2 points d'écart, plus récapitulatif des statistiques de partie.",
+    context: "Projet C++ — Architecture modulaire & IA comportementale (Visual Studio 2026)",
+    githubUrl: "https://github.com/Logan-FORNIER/PFC",
+    specs: [
+      { label: "Architecture", value: "3 Managers C++" },
+      { label: "Logique IA", value: "Contre fréquentiel (~64 %)" },
+      { label: "Victoire", value: "≥ 3 pts et 2 pts d'écart" },
+      { label: "Statistiques", value: "V/D/N + coups joués" },
+    ],
+    problem:
+      "Dépasser un bot Pierre-Feuille-Ciseaux purement aléatoire en lui permettant de s'adapter aux biais du joueur tout en conservant une part d'imprévisibilité et des manches serrées.",
+    solution:
+      "Comptabilisation en continu des coups du joueur (rocks, papers, scissors) dans GameManager : dans ~64 % des tours (rand() % 11 >= 4), GetBotChoice joue le contre du coup majoritaire du joueur, sinon un choix aléatoire ; la partie exige au moins 3 points et 2 points d'avance (abs(scorePlayer - scoreBot) >= 2).",
+    technicalHighlights: [
+      "IA adaptative GetBotChoice(rocks, papers, scissors) : détecte la tendance dominante du joueur et choisit le contre correspondant, avec ~36 % de jeu aléatoire pour éviter d'être prévisible.",
+      "Règle de victoire à 2 points d'écart dès 3 points atteints ((scorePlayer >= 3 || scoreBot >= 3) && abs(scorePlayer - scoreBot) >= 2) et affichage final des statistiques complètes.",
+      "Réutilisation de la même architecture modulaire en 3 managers (GameManager, NumberManager avec static constexpr min/max et validation std::cin, InputManager avec _getch()).",
+      "Menu persistant (Jouer, Crédits ASCII EL_IKO, Quitter) avec réinitialisation propre des scores et compteurs à chaque nouvelle partie.",
+    ],
+    codeSample: {
+      filename: "GameManager.cpp",
+      language: "cpp",
+      caption: "IA adaptative par analyse de fréquence des coups du joueur dans GetBotChoice",
+      code: `int GameManager::GetBotChoice(int rocks, int papers, int scissors) {
+    int botChoice;
+    int randomOrNot = rand() % 11;
+
+    if (randomOrNot >= 4) {
+        if (rocks > papers && rocks > scissors) {
+            botChoice = 2; // Feuille contre Pierre
+        } else if (papers > rocks && papers > scissors) {
+            botChoice = 3; // Ciseaux contre Feuille
+        } else if (scissors > rocks && scissors > papers) {
+            botChoice = 1; // Pierre contre Ciseaux
+        } else {
+            botChoice = (rand() % 3) + 1;
+        }
+    } else {
+        botChoice = (rand() % 3) + 1;
+    }
+    return botChoice;
+}`,
+    },
+  },
+  {
     slug: "bots-discord-dpp",
     title: "Bot Discord de test en C++ avec D++",
     shortTitle: "Bot Discord D++",

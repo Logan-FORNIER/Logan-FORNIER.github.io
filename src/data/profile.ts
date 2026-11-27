@@ -187,7 +187,7 @@ export const profile: Profile = {
         "Travail en mode projet avec découpage orienté objet, gestion mémoire, versionnage Git et débogage.",
       ],
       technologies: ["C++", "POO", "Git", "Visual Studio 2026", "Algorithmique"],
-      relatedProjectSlugs: ["steganographie-bmp", "windows-console-rpg", "morpion-nxn-ia", "plus-ou-moins"],
+      relatedProjectSlugs: ["steganographie-bmp", "windows-console-rpg", "morpion-nxn-ia", "plus-ou-moins", "pfc"],
     },
     {
       id: "roblox-studio",
