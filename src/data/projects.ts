@@ -178,53 +178,49 @@ if (winningIndex != -1) {
     year: "2026",
     status: "Terminé",
     primaryTech: "C++20",
-    stack: ["C++20", "POO (Managers)", "conio.h (_getch)", "Console Windows"],
+    stack: ["C++20", "POO (Managers)", "static constexpr", "Validation cin", "conio.h"],
     summary:
-      "Jeu console du Plus ou Moins développé en C++ avec séparation des responsabilités en trois classes (GameManager, NumberManager, InputManager) : menu clavier instantané, nombre mystère entre 0 et 100 et limite de 10 essais.",
+      "Jeu console du Plus ou Moins développé en C++ avec séparation des responsabilités en trois classes (GameManager, NumberManager, InputManager) : menu persistant au clavier, validation robuste de std::cin, tirage inclusif [0, 100] et limite de 10 essais.",
     context: "Projet C++ — Architecture modulaire (Visual Studio 2026)",
     githubUrl: "https://github.com/Logan-FORNIER/PlusOuMoins",
     specs: [
       { label: "Architecture", value: "3 Managers C++" },
-      { label: "Intervalle", value: "0 à 100" },
-      { label: "Essais max", value: "10 manches" },
-      { label: "Entrées menu", value: "_getch() + std::toupper" },
+      { label: "Intervalle", value: "[0, 100] inclusif" },
+      { label: "Essais max", value: "constexpr maxRound = 10" },
+      { label: "Saisie", value: "Boucle cin + _getch()" },
     ],
     problem:
-      "Structurer un jeu console simple proprement en C++ orienté objet en séparant la boucle de jeu, la génération/saisie des nombres et la capture des touches clavier plutôt que de tout regrouper dans main().",
+      "Structurer un jeu console proprement en C++ orienté objet en séparant la boucle de jeu, la génération/validation des entrées numériques et la capture des touches clavier plutôt que de tout regrouper dans main().",
     solution:
-      "Découpage en trois classes dédiées : GameManager pilote le menu (Jouer, Crédits ASCII, Quitter) et les 10 manches, NumberManager encapsule les bornes et la génération du nombre mystère, et InputManager gère la lecture directe des touches via _getch().",
+      "Découpage en trois classes dédiées : GameManager gère le menu persistant (Jouer, Crédits ASCII, Quitter) et la boucle de partie bornée par static constexpr maxRound, NumberManager gère le tirage inclusif et la validation complète du flux std::cin, et InputManager capture les touches sans Entrée via _getch().",
     technicalHighlights: [
-      "Point d'entrée minimaliste (main.cpp de 9 lignes) qui instancie simplement GameManager et lance Menu().",
-      "Menu interactif sans validation par Entrée via _getch() (<conio.h>) et normalisation sécurisée std::toupper(static_cast<unsigned char>(touche)).",
-      "Encapsulation des données de partie dans NumberManager (bornes min/max, nombre mystère, lecture utilisateur) et suivi des manches dans GameManager::Loop().",
-      "Projet Visual Studio 2026 (.slnx) prêt à compiler sous licence Apache 2.0.",
+      "Initialisation unique de la graine aléatoire (srand) dans main() et menu persistant (while (true) + system(\"cls\")) permettant de rejouer ou consulter les crédits sans relancer le programme.",
+      "Validation complète des entrées dans NumberManager::AskNumber() : boucle de contrôle des bornes [min, max] et récupération propre en cas d'erreur de type via std::cin.clear() et std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\\n').",
+      "Tirage aléatoire inclusif sur l'intervalle complet (min + rand() % (max - min + 1)) et constante compile-time static constexpr int maxRound = 10.",
+      "Capture clavier directe via _getch() normalisée avec std::toupper(static_cast<unsigned char>(...)) et dépôt Visual Studio 2026 (.slnx) sous licence Apache 2.0.",
     ],
     codeSample: {
-      filename: "GameManager.cpp",
+      filename: "NumberManager.cpp & GameManager.cpp",
       language: "cpp",
-      caption: "Boucle principale de GameManager : gestion des 10 manches et comparaisons avec le nombre mystère",
-      code: `void GameManager::Loop() {
-    isRunning = true;
+      caption: "Validation robuste de std::cin dans NumberManager et boucle de partie dans GameManager",
+      code: `int NumberManager::GenerateMysterNumber() {
+    mysteryNumber = min + (rand() % (max - min + 1));
+    return mysteryNumber;
+}
 
-    while (isRunning) {
-        while (round < 10) {
-            std::cout << "Veuillez renseigner un nombre entre "
-                      << nm.GetMin() << " et " << nm.GetMax() << " : ";
-            int choice = nm.AskNumber();
-            int mysteryNumber = nm.GetMysteryNumber();
-
-            if (choice == mysteryNumber) {
-                std::cout << "Bien jouer vous avez trouver "
-                          << mysteryNumber << " en " << round << " Round\\n";
-                isRunning = false;
-                return;
+int NumberManager::AskNumber() {
+    int choice = 0;
+    while (true) {
+        std::cout << "Veuillez renseigner un nombre entre " << min << " et " << max << " : ";
+        if (std::cin >> choice) {
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\\n');
+            if (choice >= min && choice <= max) {
+                return choice;
             }
-            if (choice < mysteryNumber) std::cout << "C'est plus grand\\n";
-            if (choice > mysteryNumber) std::cout << "C'est plus petit\\n";
-            round++;
+        } else {
+            std::cin.clear();
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\\n');
         }
-        std::cout << "Vous n'avez plus assez de round restant\\n";
-        isRunning = false;
     }
 }`,
     },
