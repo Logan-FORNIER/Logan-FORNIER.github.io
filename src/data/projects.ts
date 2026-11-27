@@ -171,6 +171,65 @@ if (winningIndex != -1) {
     },
   },
   {
+    slug: "plus-ou-moins",
+    title: "Plus ou Moins — Jeu console modulaire en C++",
+    shortTitle: "Plus ou Moins (C++)",
+    category: "C++ & Systèmes",
+    year: "2026",
+    status: "Terminé",
+    primaryTech: "C++20",
+    stack: ["C++20", "POO (Managers)", "conio.h (_getch)", "Console Windows"],
+    summary:
+      "Jeu console du Plus ou Moins développé en C++ avec séparation des responsabilités en trois classes (GameManager, NumberManager, InputManager) : menu clavier instantané, nombre mystère entre 0 et 100 et limite de 10 essais.",
+    context: "Projet C++ — Architecture modulaire (Visual Studio 2026)",
+    githubUrl: "https://github.com/Logan-FORNIER/PlusOuMoins",
+    specs: [
+      { label: "Architecture", value: "3 Managers C++" },
+      { label: "Intervalle", value: "0 à 100" },
+      { label: "Essais max", value: "10 manches" },
+      { label: "Entrées menu", value: "_getch() + std::toupper" },
+    ],
+    problem:
+      "Structurer un jeu console simple proprement en C++ orienté objet en séparant la boucle de jeu, la génération/saisie des nombres et la capture des touches clavier plutôt que de tout regrouper dans main().",
+    solution:
+      "Découpage en trois classes dédiées : GameManager pilote le menu (Jouer, Crédits ASCII, Quitter) et les 10 manches, NumberManager encapsule les bornes et la génération du nombre mystère, et InputManager gère la lecture directe des touches via _getch().",
+    technicalHighlights: [
+      "Point d'entrée minimaliste (main.cpp de 9 lignes) qui instancie simplement GameManager et lance Menu().",
+      "Menu interactif sans validation par Entrée via _getch() (<conio.h>) et normalisation sécurisée std::toupper(static_cast<unsigned char>(touche)).",
+      "Encapsulation des données de partie dans NumberManager (bornes min/max, nombre mystère, lecture utilisateur) et suivi des manches dans GameManager::Loop().",
+      "Projet Visual Studio 2026 (.slnx) prêt à compiler sous licence Apache 2.0.",
+    ],
+    codeSample: {
+      filename: "GameManager.cpp",
+      language: "cpp",
+      caption: "Boucle principale de GameManager : gestion des 10 manches et comparaisons avec le nombre mystère",
+      code: `void GameManager::Loop() {
+    isRunning = true;
+
+    while (isRunning) {
+        while (round < 10) {
+            std::cout << "Veuillez renseigner un nombre entre "
+                      << nm.GetMin() << " et " << nm.GetMax() << " : ";
+            int choice = nm.AskNumber();
+            int mysteryNumber = nm.GetMysteryNumber();
+
+            if (choice == mysteryNumber) {
+                std::cout << "Bien jouer vous avez trouver "
+                          << mysteryNumber << " en " << round << " Round\\n";
+                isRunning = false;
+                return;
+            }
+            if (choice < mysteryNumber) std::cout << "C'est plus grand\\n";
+            if (choice > mysteryNumber) std::cout << "C'est plus petit\\n";
+            round++;
+        }
+        std::cout << "Vous n'avez plus assez de round restant\\n";
+        isRunning = false;
+    }
+}`,
+    },
+  },
+  {
     slug: "bots-discord-dpp",
     title: "Bot Discord de test en C++ avec D++",
     shortTitle: "Bot Discord D++",
