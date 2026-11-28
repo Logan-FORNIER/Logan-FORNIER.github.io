@@ -280,6 +280,63 @@ int NumberManager::AskNumber() {
     },
   },
   {
+    slug: "wordle",
+    title: "Wordle — Jeu de mots en deux passes en C++",
+    shortTitle: "Wordle (C++)",
+    category: "C++ & Systèmes",
+    year: "2026",
+    status: "Terminé",
+    primaryTech: "C++20",
+    stack: ["C++20", "Chaînes C (char[])", "Algorithme 2 passes", "Couleurs ANSI", "conio.h"],
+    summary:
+      "Implémentation console de Wordle en C++ sur un dictionnaire de 24 mots de longueurs variables (4 à 12 lettres) avec algorithme d'évaluation en deux passes gérant les lettres en double et rendu coloré par codes ANSI.",
+    context: "Projet C++ — Manipulation de chaînes C & logique Wordle (Visual Studio 2026)",
+    githubUrl: "https://github.com/Logan-FORNIER/Wordle",
+    specs: [
+      { label: "Dictionnaire", value: "24 mots (4 à 12 lettres)" },
+      { label: "Essais max", value: "6 tentatives" },
+      { label: "Évaluation", value: "2 passes (doublons gérés)" },
+      { label: "Rendu", value: "ANSI Vert / Jaune / Rouge" },
+    ],
+    problem:
+      "Évaluer correctement chaque lettre d'une proposition dans un Wordle (bien placée, mal placée ou absente) sans compter deux fois une lettre déjà consommée, tout en manipulant des chaînes de caractères C brutes de longueurs variables.",
+    solution:
+      "Copie du mot cible dans un tampon temporaire tempWord[13] et comparaison en deux passes sur un tableau d'états state[] : la première passe marque et consomme les correspondances exactes (Vert), la seconde recherche les lettres présentes à une autre position parmi les lettres restantes (Jaune).",
+    technicalHighlights: [
+      "Algorithme de comparaison en deux passes garantissant une gestion exacte des doublons : consommation des lettres trouvées dans tempWord ('_') avant de rechercher les lettres mal placées.",
+      "Manipulation directe de tableaux de caractères C (char[]) sans std::string : calcul manuel de longueur jusqu'au terminateur '\\0', copie dans tempWord, conversion en majuscules via std::toupper et contrôle de longueur.",
+      "Retour visuel immédiat dans la console Windows via séquences d'échappement ANSI (Vert = bien placée, Jaune = mal placée, Rouge = absente).",
+      "Menu persistant (GameManager + InputManager via _getch()) avec crédits ASCII EL_IKO et projet Visual Studio 2026 (.slnx) sous licence Apache 2.0.",
+    ],
+    codeSample: {
+      filename: "GameManager.cpp",
+      language: "cpp",
+      caption: "Évaluation en deux passes gérant les doublons via marquage dans tempWord",
+      code: `int state[50] = { 0 };
+
+// Passe 1 : lettres bien placées (Vert = 2)
+for (int i = 0; i < wordLenght; i++) {
+    if (guess[i] == tempWord[i]) {
+        state[i] = 2;
+        tempWord[i] = '_';
+    }
+}
+
+// Passe 2 : lettres présentes ailleurs parmi celles non consommées (Jaune = 1)
+for (int i = 0; i < wordLenght; i++) {
+    if (state[i] == 2) continue;
+
+    for (int j = 0; j < wordLenght; j++) {
+        if (guess[i] == tempWord[j]) {
+            state[i] = 1;
+            tempWord[j] = '_';
+            break;
+        }
+    }
+}`,
+    },
+  },
+  {
     slug: "bots-discord-dpp",
     title: "Bot Discord de test en C++ avec D++",
     shortTitle: "Bot Discord D++",
